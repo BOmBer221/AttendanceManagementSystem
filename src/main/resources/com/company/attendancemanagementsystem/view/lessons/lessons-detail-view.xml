@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://lessonsDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="lessonsDc"
+                  class="com.company.attendancemanagementsystem.entity.Lessons">
+            <fetchPlan extends="_base">
+                <property name="subject_id" fetchPlan="_instance_name">
+                    <property name="subject_name"/>
+                </property>
+                <property name="teacher_id" fetchPlan="_instance_name">
+                    <property name="last_name"/>
+                    <property name="first_name"/>
+                    <property name="middle_name"/>
+                </property>
+                <property name="group_id" fetchPlan="_instance_name">
+                    <property name="group_name"/>
+                </property>
+            </fetchPlan>
+            <loader id="lessonsDl"/>
+        </instance>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <actions>
+        <action id="saveAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <layout>
+        <formLayout id="form" dataContainer="lessonsDc">
+            <responsiveSteps>
+                <responsiveStep minWidth="0" columns="1"/>
+                <responsiveStep minWidth="40em" columns="2"/>
+            </responsiveSteps>
+            <entityPicker id="subject_idField" property="subject_id">
+                <actions>
+                    <action id="entityLookupAction" type="entity_lookup"/>
+                    <action id="entityClearAction" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+            <entityPicker id="teacher_idField" property="teacher_id">
+                <actions>
+                    <action id="entityLookupAction" type="entity_lookup"/>
+                    <action id="entityClearAction" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+            <entityPicker id="group_idField" property="group_id">
+                <actions>
+                    <action id="entityLookupAction" type="entity_lookup"/>
+                    <action id="entityClearAction" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+            <dateTimePicker id="lesson_dateField" property="lesson_date"/>
+            <select id="lesson_typeField" property="lesson_type"/>
+            <textField id="classroomField" property="classroom"/>
+            <datePicker id="create_dateField" property="create_date"/>
+        </formLayout>
+        <hbox id="detailActions">
+            <button id="saveAndCloseButton" action="saveAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>

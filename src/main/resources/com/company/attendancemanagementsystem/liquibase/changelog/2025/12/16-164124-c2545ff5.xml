@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="AttendanceManagementSystem">
+        <dropColumn columnName="ADMISSION_YESR" tableName="GROUPS"/>
+
+        <dropColumn columnName="GRADUATION_YEAR" tableName="GROUPS"/>
+    </changeSet>
+    <changeSet id="2" author="AttendanceManagementSystem">
+        <addColumn tableName="GROUPS">
+            <column name="ADMISSION_YESR" type="DATE"/>
+            <column name="GRADUATION_YEAR" type="DATE"/>
+        </addColumn>
+    </changeSet>
+</databaseChangeLog>

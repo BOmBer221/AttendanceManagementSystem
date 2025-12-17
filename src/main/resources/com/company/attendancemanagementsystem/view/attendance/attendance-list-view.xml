@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      xmlns:c="http://jmix.io/schema/flowui/jpql-condition"
+      title="msg://attendanceListView.title"
+      focusComponent="attendancesDataGrid">
+    <data>
+        <collection id="attendancesDc"
+                    class="com.company.attendancemanagementsystem.entity.Attendance">
+            <fetchPlan extends="_base">
+                <property name="lesson_id" fetchPlan="_base"/>
+                <property name="student_id" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="attendancesDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from Attendance e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <layout>
+        <genericFilter id="genericFilter"
+                       dataLoader="attendancesDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" classNames="buttons-panel">
+            <button id="createButton" action="attendancesDataGrid.createAction"/>
+            <button id="editButton" action="attendancesDataGrid.editAction"/>
+            <button id="removeButton" action="attendancesDataGrid.removeAction"/>
+            <simplePagination id="pagination" dataLoader="attendancesDl"/>
+        </hbox>
+        <dataGrid id="attendancesDataGrid"
+                  width="100%"
+                  minHeight="20em"
+                  dataContainer="attendancesDc"
+                  columnReorderingAllowed="true">
+            <actions>
+                <action id="createAction" type="list_create"/>
+                <action id="editAction" type="list_edit"/>
+                <action id="removeAction" type="list_remove"/>
+            </actions>
+            <columns resizable="true">
+                <column property="lesson_id"/>
+                <column property="student_id"/>
+                <column property="attendance_status"/>
+                <column property="comments"/>
+                <column property="marked_by"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<menu-config xmlns="http://jmix.io/schema/flowui/menu">
+
+    <menu id="application" title="msg://com.company.attendancemanagementsystem/menu.application.title" opened="true">
+        <item view="User.list" title="msg://com.company.attendancemanagementsystem.view.user/UserListView.title"/>
+        <item view="Students.list"
+              title="msg://com.company.attendancemanagementsystem.view.students/studentsListView.title"/>
+        <item view="Teachers.list"
+              title="msg://com.company.attendancemanagementsystem.view.teachers/teachersListView.title"/>
+        <item view="Groups.list" title="msg://com.company.attendancemanagementsystem.view.groups/groupsListView.title"/>
+        <item view="Attendance.list"
+              title="msg://com.company.attendancemanagementsystem.view.attendance/attendanceListView.title"/>
+        <item view="Subjects.list"
+              title="msg://com.company.attendancemanagementsystem.view.subjects/subjectsListView.title"/>
+        <item view="Lessons.list"
+              title="msg://com.company.attendancemanagementsystem.view.lessons/lessonsListView.title"/>
+    </menu>
+
+</menu-config>

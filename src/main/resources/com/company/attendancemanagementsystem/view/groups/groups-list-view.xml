@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      xmlns:c="http://jmix.io/schema/flowui/jpql-condition"
+      title="msg://groupsListView.title"
+      focusComponent="groupsesDataGrid">
+    <data>
+        <collection id="groupsesDc"
+                    class="com.company.attendancemanagementsystem.entity.Groups">
+            <fetchPlan extends="_base"/>
+            <loader id="groupsesDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from Groups e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <layout>
+        <genericFilter id="genericFilter"
+                       dataLoader="groupsesDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" classNames="buttons-panel">
+            <button id="createButton" action="groupsesDataGrid.createAction"/>
+            <button id="editButton" action="groupsesDataGrid.editAction"/>
+            <button id="removeButton" action="groupsesDataGrid.removeAction"/>
+            <simplePagination id="pagination" dataLoader="groupsesDl"/>
+        </hbox>
+        <dataGrid id="groupsesDataGrid"
+                  width="100%"
+                  minHeight="20em"
+                  dataContainer="groupsesDc"
+                  columnReorderingAllowed="true">
+            <actions>
+                <action id="createAction" type="list_create"/>
+                <action id="editAction" type="list_edit"/>
+                <action id="removeAction" type="list_remove"/>
+            </actions>
+            <columns resizable="true">
+                <column property="group_name"/>
+                <column property="course_number"/>
+                <column property="faculty"/>
+                <column property="specialty"/>
+                <column property="admission_yesr"/>
+                <column property="graduation_year"/>
+                <column property="create_date"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>

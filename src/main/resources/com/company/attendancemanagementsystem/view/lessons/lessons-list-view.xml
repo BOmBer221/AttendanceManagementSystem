@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      xmlns:c="http://jmix.io/schema/flowui/jpql-condition"
+      title="msg://lessonsListView.title"
+      focusComponent="lessonsesDataGrid">
+    <data>
+        <collection id="lessonsesDc"
+                    class="com.company.attendancemanagementsystem.entity.Lessons">
+            <fetchPlan extends="_base">
+                <property name="subject_id" fetchPlan="_instance_name">
+                    <property name="subject_name"/>
+                </property>
+                <property name="teacher_id" fetchPlan="_instance_name">
+                    <property name="last_name"/>
+                    <property name="first_name"/>
+                    <property name="middle_name"/>
+                </property>
+                <property name="group_id" fetchPlan="_instance_name">
+                    <property name="group_name"/>
+                </property>
+            </fetchPlan>
+            <loader id="lessonsesDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from Lessons e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <layout>
+        <genericFilter id="genericFilter"
+                       dataLoader="lessonsesDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" classNames="buttons-panel">
+            <button id="createButton" action="lessonsesDataGrid.createAction"/>
+            <button id="editButton" action="lessonsesDataGrid.editAction"/>
+            <button id="removeButton" action="lessonsesDataGrid.removeAction"/>
+            <simplePagination id="pagination" dataLoader="lessonsesDl"/>
+        </hbox>
+        <dataGrid id="lessonsesDataGrid"
+                  width="100%"
+                  minHeight="20em"
+                  dataContainer="lessonsesDc"
+                  columnReorderingAllowed="true">
+            <actions>
+                <action id="createAction" type="list_create"/>
+                <action id="editAction" type="list_edit"/>
+                <action id="removeAction" type="list_remove"/>
+            </actions>
+            <columns resizable="true">
+                <column property="subject_id"/>
+                <column property="teacher_id"/>
+                <column property="group_id"/>
+                <column property="lesson_date"/>
+                <column property="lesson_type"/>
+                <column property="classroom"/>
+                <column property="create_date"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      xmlns:c="http://jmix.io/schema/flowui/jpql-condition"
+      title="msg://subjectsListView.title"
+      focusComponent="subjectsesDataGrid">
+    <data>
+        <collection id="subjectsesDc"
+                    class="com.company.attendancemanagementsystem.entity.Subjects">
+            <fetchPlan extends="_base"/>
+            <loader id="subjectsesDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from Subjects e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <layout>
+        <genericFilter id="genericFilter"
+                       dataLoader="subjectsesDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" classNames="buttons-panel">
+            <button id="createButton" action="subjectsesDataGrid.createAction"/>
+            <button id="editButton" action="subjectsesDataGrid.editAction"/>
+            <button id="removeButton" action="subjectsesDataGrid.removeAction"/>
+            <simplePagination id="pagination" dataLoader="subjectsesDl"/>
+        </hbox>
+        <dataGrid id="subjectsesDataGrid"
+                  width="100%"
+                  minHeight="20em"
+                  dataContainer="subjectsesDc"
+                  columnReorderingAllowed="true">
+            <actions>
+                <action id="createAction" type="list_create"/>
+                <action id="editAction" type="list_edit"/>
+                <action id="removeAction" type="list_remove"/>
+            </actions>
+            <columns resizable="true">
+                <column property="subject_name"/>
+                <column property="total_hours"/>
+                <column property="lecture_hours"/>
+                <column property="practice_hours"/>
+                <column property="description"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>

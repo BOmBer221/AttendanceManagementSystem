@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="AttendanceManagementSystem">
+        <createTable tableName="GROUPS">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_GROUPS"/>
+            </column>
+            <column name="GROUP_NAME" type="VARCHAR(255)"/>
+            <column name="COURSE_NUMBER" type="INT"/>
+            <column name="FACULTY" type="VARCHAR(255)"/>
+            <column name="SPECIALTY" type="VARCHAR(255)"/>
+            <column name="ADMISSION_YESR" type="INT"/>
+            <column name="GRADUATION_YEAR" type="INT"/>
+            <column name="CREATE_DATE" type="DATETIME"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="2" author="AttendanceManagementSystem">
+        <createTable tableName="STUDENT">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_STUDENT"/>
+            </column>
+            <column name="GROUP_ID" type="VARCHAR(255)"/>
+            <column name="STUDENT_NUMBER" type="VARCHAR(255)"/>
+            <column name="LAST_NAME" type="VARCHAR(255)"/>
+            <column name="FIRST_NAME" type="VARCHAR(255)"/>
+            <column name="MIDDLE_NAME" type="VARCHAR(255)"/>
+            <column name="BITH_DATE" type="DATE"/>
+            <column name="EMAIL" type="VARCHAR(255)"/>
+            <column name="PHONE" type="VARCHAR(255)"/>
+            <column name="ENROLLMENT_DATE" type="DATE"/>
+            <column name="STATUS" type="VARCHAR(255)"/>
+            <column name="CREATE_DATE" type="DATETIME"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="3" author="AttendanceManagementSystem">
+        <createTable tableName="TEACHERS">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_TEACHERS"/>
+            </column>
+            <column name="EMPLOYEE_NUMBER" type="VARCHAR(255)"/>
+            <column name="LAST_NAME" type="VARCHAR(255)"/>
+            <column name="FIRST_NAME" type="VARCHAR(255)"/>
+            <column name="MIDDLE_NAME" type="VARCHAR(255)"/>
+            <column name="ACADEMIC_DEGREE" type="VARCHAR(255)"/>
+            <column name="DEPARTMENT" type="VARCHAR(255)"/>
+            <column name="EMAIL" type="VARCHAR(255)"/>
+            <column name="PHONE" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>
