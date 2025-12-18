@@ -19,6 +19,7 @@ public class Subjects {
     @Id
     private UUID id;
 
+    @InstanceName
     @Column(name = "SUBJECT_NAME")
     private String subject_name;
 
@@ -31,7 +32,6 @@ public class Subjects {
     @Column(name = "PRACTICE_HOURS")
     private Integer practice_hours;
 
-    @InstanceName
     @Column(name = "DESCRIPTION")
     private String description;
 

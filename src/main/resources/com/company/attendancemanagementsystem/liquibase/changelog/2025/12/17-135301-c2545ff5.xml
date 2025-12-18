@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="AttendanceManagementSystem">
+        <addColumn tableName="ATTENDANCE">
+            <column name="MARKED_BY_ID" type="UUID"/>
+        </addColumn>
+    </changeSet>
+    <changeSet id="2" author="AttendanceManagementSystem">
+        <addForeignKeyConstraint baseColumnNames="MARKED_BY_ID" baseTableName="ATTENDANCE"
+                                 constraintName="FK_ATTENDANCE_ON_MARKED_BY" referencedColumnNames="ID"
+                                 referencedTableName="TEACHERS"/>
+    </changeSet>
+    <changeSet id="3" author="AttendanceManagementSystem">
+        <dropColumn columnName="marked_by" tableName="attendance"/>
+    </changeSet>
+</databaseChangeLog>

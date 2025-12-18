@@ -1,6 +1,7 @@
 package com.company.attendancemanagementsystem.entity;
 
 import io.jmix.core.entity.annotation.JmixGeneratedValue;
+import io.jmix.core.metamodel.annotation.InstanceName;
 import io.jmix.core.metamodel.annotation.JmixEntity;
 import jakarta.persistence.*;
 
@@ -17,6 +18,7 @@ public class Lessons {
     @Id
     private UUID id;
 
+    @InstanceName
     @JoinColumn(name = "SUBJECT_ID_ID")
     @ManyToOne(fetch = FetchType.LAZY)
     private Subjects subject_id;

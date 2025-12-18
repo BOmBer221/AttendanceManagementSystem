@@ -23,6 +23,12 @@
                 <responsiveStep minWidth="40em" columns="2"/>
             </responsiveSteps>
             <textField id="student_numberField" property="student_number"/>
+            <entityPicker id="groupField" property="group_id">
+                <actions>
+                    <action id="entityLook" type="entity_lookup"></action>
+                    <action id="entityCleaar" type="entity_clear"></action>
+                </actions>
+            </entityPicker>
             <textField id="last_nameField" property="last_name"/>
             <textField id="first_nameField" property="first_name"/>
             <textField id="middle_nameField" property="middle_name"/>

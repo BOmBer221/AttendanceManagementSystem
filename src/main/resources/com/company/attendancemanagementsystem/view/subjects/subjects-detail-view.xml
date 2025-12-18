@@ -22,6 +22,11 @@
                 <responsiveStep minWidth="0" columns="1"/>
                 <responsiveStep minWidth="40em" columns="2"/>
             </responsiveSteps>
+            <entityPicker>
+                <actions>
+                    <action id=""></action>
+                </actions>
+            </entityPicker>
             <textField id="subject_nameField" property="subject_name"/>
             <textField id="total_hoursField" property="total_hours"/>
             <textField id="lecture_hoursField" property="lecture_hours"/>

@@ -1,13 +1,16 @@
 package com.company.attendancemanagementsystem.entity;
 
 import io.jmix.core.entity.annotation.JmixGeneratedValue;
+import io.jmix.core.metamodel.annotation.InstanceName;
 import io.jmix.core.metamodel.annotation.JmixEntity;
 import jakarta.persistence.*;
 
 import java.util.UUID;
 
 @JmixEntity
-@Table(name = "ATTENDANCE")
+@Table(name = "ATTENDANCE", indexes = {
+        @Index(name = "IDX_ATTENDANCE_SUBJECT_ID", columnList = "SUBJECT_ID_ID")
+})
 @Entity
 public class Attendance {
     @JmixGeneratedValue
@@ -23,14 +26,36 @@ public class Attendance {
     @ManyToOne(fetch = FetchType.LAZY)
     private Students student_id;
 
+    @InstanceName
     @Column(name = "ATTENDANCE_STATUS")
     private String attendance_status;
 
     @Column(name = "COMMENTS")
     private String comments;
 
-    @Column(name = "MARKED_BY")
-    private String marked_by;
+    @JoinColumn(name = "MARKED_BY_ID")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private Teachers marked_by;
+
+    @JoinColumn(name = "SUBJECT_ID_ID")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private Subjects subject_id;
+
+    public Subjects getSubject_id() {
+        return subject_id;
+    }
+
+    public void setSubject_id(Subjects subject_id) {
+        this.subject_id = subject_id;
+    }
+
+    public void setMarked_by(Teachers marked_by) {
+        this.marked_by = marked_by;
+    }
+
+    public Teachers getMarked_by() {
+        return marked_by;
+    }
 
     public void setLesson_id(Lessons lesson_id) {
         this.lesson_id = lesson_id;
@@ -53,13 +78,6 @@ public class Attendance {
     }
     public Students getStudent_id() {
         return student_id;
-    }
-
-    public String getMarked_by() {
-        return marked_by;
-    }
-    public void setMarked_by(String marked_by) {
-        this.marked_by = marked_by;
     }
 
     public String getComments() {

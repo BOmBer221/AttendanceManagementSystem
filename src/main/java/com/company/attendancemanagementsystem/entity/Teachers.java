@@ -1,6 +1,7 @@
 package com.company.attendancemanagementsystem.entity;
 
 import io.jmix.core.entity.annotation.JmixGeneratedValue;
+import io.jmix.core.metamodel.annotation.InstanceName;
 import io.jmix.core.metamodel.annotation.JmixEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -41,6 +42,13 @@ public class Teachers {
 
     @Column(name = "PHONE")
     private String phone;
+
+
+    @InstanceName
+    public String getInstanceName() {
+        return last_name + " " + first_name +
+                (middle_name != null ? " " + middle_name : "");
+    }
 
     public String getPhone() {
         return phone;

@@ -1,6 +1,7 @@
 package com.company.attendancemanagementsystem.entity;
 
 import io.jmix.core.entity.annotation.JmixGeneratedValue;
+import io.jmix.core.metamodel.annotation.InstanceName;
 import io.jmix.core.metamodel.annotation.JmixEntity;
 import jakarta.persistence.*;
 
@@ -54,6 +55,13 @@ public class Students {
 
     @Column(name = "CREATE_DATE")
     private LocalDateTime create_date;
+
+    @InstanceName
+    public String getInstanceName() {
+        return last_name + " " + first_name +
+                (middle_name != null ? " " + middle_name : "");
+    }
+
 
     public void setGroup_id(Groups group_id) {
         this.group_id = group_id;

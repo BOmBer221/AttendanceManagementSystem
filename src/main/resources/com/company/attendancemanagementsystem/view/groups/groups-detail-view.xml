@@ -26,8 +26,8 @@
             <textField id="course_numberField" property="course_number"/>
             <textField id="facultyField" property="faculty"/>
             <textField id="specialtyField" property="specialty"/>
-            <textField id="admission_yesrField" property="admission_yesr"/>
-            <textField id="graduation_yearField" property="graduation_year"/>
+            <datePicker id="admission_yesrField" property="admission_yesr"/>
+            <datePicker id="graduation_yearField" property="graduation_year"/>
             <dateTimePicker id="create_dateField" property="create_date"/>
         </formLayout>
         <hbox id="detailActions">

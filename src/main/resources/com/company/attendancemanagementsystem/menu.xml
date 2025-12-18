@@ -8,12 +8,12 @@
         <item view="Teachers.list"
               title="msg://com.company.attendancemanagementsystem.view.teachers/teachersListView.title"/>
         <item view="Groups.list" title="msg://com.company.attendancemanagementsystem.view.groups/groupsListView.title"/>
-        <item view="Attendance.list"
-              title="msg://com.company.attendancemanagementsystem.view.attendance/attendanceListView.title"/>
         <item view="Subjects.list"
               title="msg://com.company.attendancemanagementsystem.view.subjects/subjectsListView.title"/>
         <item view="Lessons.list"
               title="msg://com.company.attendancemanagementsystem.view.lessons/lessonsListView.title"/>
+        <item view="Attendance.list"
+              title="msg://com.company.attendancemanagementsystem.view.attendance/attendanceListView.title"/>
     </menu>
 
 </menu-config>
